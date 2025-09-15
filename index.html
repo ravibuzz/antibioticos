@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo: Antibióticos na Prática Médica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .feedback-correct {
+            background-color: #f0fff4;
+            border-left: 4px solid #38a169;
+        }
+        .feedback-incorrect {
+            background-color: #fff5f5;
+            border-left: 4px solid #e53e3e;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-6">
+            <h1 class="text-3xl font-bold text-center text-blue-800">Quiz Interativo: Antibióticos</h1>
+            <p class="text-center text-gray-600 mt-2">Teste seus conhecimentos em farmacologia com casos clínicos desafiadores.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+
+        <div id="quiz-container">
+            <!-- As questões serão inseridas aqui pelo JavaScript -->
+        </div>
+
+        <div class="mt-8 text-center">
+            <button id="reset-btn" class="bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg shadow-md hover:bg-indigo-700 transition-colors duration-300">
+                Reiniciar Quiz
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 bg-white border-t mt-8">
+        <p class="text-gray-500">Desenvolvido para fins educacionais.</p>
+    </footer>
+
+    <script>
+        const quizData = [
+            // Bloco 1: Betalactâmicos - Mecanismo de Ação e Princípios Gerais
+            {
+                question: 'Um estudante de medicina está revisando o mecanismo de ação dos antibióticos beta-lactâmicos. Ele aprendeu que esses fármacos são mais eficazes contra bactérias em ativa multiplicação. Considerando a farmacodinâmica descrita no material, qual a justificativa correta para essa afirmação?',
+                answers: {
+                    a: { text: 'Porque durante a multiplicação, as Proteínas Ligadoras de Penicilina (PBPs) estão mais expostas no citoplasma, facilitando a ligação covalente do antibiótico.', correct: false, feedback: 'As PBPs são enzimas localizadas na membrana celular, não no citoplasma. A eficácia está relacionada à atividade de síntese da parede, e não à exposição das PBPs no citoplasma.' },
+                    b: { text: 'Porque a síntese de peptidoglicano, processo alvo dos beta-lactâmicos, é intensa durante a fase de crescimento ativo da bactéria, tornando a parede celular vulnerável à inibição.', correct: true, feedback: 'Exato. A bactéria só constrói ativamente sua parede celular (o alvo dos beta-lactâmicos) durante a replicação. Sem essa síntese ativa, o antibiótico não tem onde agir, o que torna seu efeito bactericida dependente do crescimento bacteriano.' },
+                    c: { text: 'Porque as bactérias em multiplicação ativa diminuem a produção de enzimas beta-lactamases, tornando-as mais suscetíveis à ação do anel beta-lactâmico.', correct: false, feedback: 'A produção de beta-lactamases é um mecanismo de resistência que não está necessariamente ligado à fase de multiplicação. Bactérias resistentes produzem essas enzimas independentemente de estarem em crescimento ativo ou não.' },
+                    d: { text: 'Porque o "furo" formado na parede celular só leva à lise osmótica quando a bactéria está tentando ativamente duplicar seu material genético, processo que demanda alta pressão interna.', correct: false, feedback: 'A lise ocorre devido à incapacidade da parede celular fragilizada de conter a pressão osmótica interna, que é constante. A vulnerabilidade aumenta durante a multiplicação porque a parede está sendo "reformada" e sua integridade é comprometida pela ação do fármaco.' }
+                }
+            },
+            {
+                question: 'Um paciente internado com uma infecção grave está recebendo um antibiótico beta-lactâmico. O mecanismo primário que levará à erradicação do patógeno é a:',
+                answers: {
+                    a: { text: 'Inibição da subunidade 30S do ribossomo, cessando a produção de proteínas essenciais para a manutenção da homeostase celular.', correct: false, feedback: 'Este é o mecanismo de ação dos aminoglicosídeos (como a gentamicina) e das tetraciclinas, que atuam na síntese proteica, não na parede celular.' },
+                    b: { text: 'Ligação irreversível às enzimas DNA-girase e topoisomerase IV, o que impede a replicação correta do material genético bacteriano.', correct: false, feedback: 'Este é o mecanismo de ação das quinolonas (como o ciprofloxacino), que interferem diretamente no DNA bacteriano.' },
+                    c: { text: 'Inibição da transpeptidação na síntese do peptidoglicano ao se ligar às PBPs, o que fragiliza a parede celular e culmina em lise por pressão osmótica.', correct: true, feedback: 'Correto. Os beta-lactâmicos se ligam às Proteínas Ligadoras de Penicilina (PBPs), impedindo a formação das pontes cruzadas de peptidoglicano. Isso enfraquece a parede celular, tornando a bactéria incapaz de resistir à pressão osmótica interna, o que leva à sua destruição (lise).' },
+                    d: { text: 'Formação de um complexo com o RNA mensageiro, provocando a leitura incorreta do código genético e a produção de proteínas defeituosas.', correct: false, feedback: 'Este mecanismo, que envolve a produção de proteínas anômalas por leitura incorreta do RNAm, também é uma característica da ação dos aminoglicosídeos na subunidade 30S do ribossomo.' }
+                }
+            },
+            {
+                question: 'A estrutura fundamental que confere a atividade antimicrobiana a todas as penicilinas e cefalosporinas, e que é o alvo das enzimas de resistência bacteriana conhecidas como beta-lactamases, é:',
+                answers: {
+                    a: { text: 'A cadeia lateral acil, que determina o espectro de ação.', correct: false, feedback: 'A cadeia lateral é importante, pois influencia o espectro de ação (quais bactérias o antibiótico atinge) e a farmacocinética, mas não é a estrutura responsável pela atividade antimicrobiana primária.' },
+                    b: { text: 'O núcleo do ácido 6-aminopenicilânico.', correct: false, feedback: 'Este é o núcleo base das penicilinas, mas a parte funcionalmente crítica dentro dele, responsável pela ação e alvo da resistência, é o anel beta-lactâmico.' },
+                    c: { text: 'O anel tiazolidínico.', correct: false, feedback: 'O anel tiazolidínico está presente nas penicilinas, fundido ao anel beta-lactâmico, mas a atividade bactericida reside especificamente na reatividade do anel beta-lactâmico.' },
+                    d: { text: 'O anel beta-lactâmico.', correct: true, feedback: 'Perfeito. O anel beta-lactâmico é uma estrutura quimicamente instável e reativa que se liga covalentemente às PBPs, inativando-as. As enzimas beta-lactamases destroem essa estrutura, quebrando o anel e inativando o antibiótico.' }
+                }
+            },
+            // ... e assim por diante para todas as questões
+            // Bloco 2: Penicilinas - Classificação e Espectro
+            {
+                question: 'Um paciente de 40 anos, com histórico de etilismo e má higiene bucal, apresenta um quadro de faringoamigdalite com formação de abscesso. A suspeita é de uma flora polimicrobiana, incluindo anaeróbios. Qual seria a escolha terapêutica mais apropriada, considerando a necessidade de ampliar o espectro de ação para cobrir bactérias produtoras de beta-lactamase?',
+                answers: {
+                    a: { text: 'Amoxicilina.', correct: false, feedback: 'A Amoxicilina isoladamente é eficaz contra Streptococcus, mas não tem cobertura para bactérias anaeróbias ou outras que produzem beta-lactamase, comuns em abscessos e em pacientes com má higiene bucal.'},
+                    b: { text: 'Penicilina Benzatina.', correct: false, feedback: 'A Penicilina Benzatina tem um espectro focado em gram-positivos como o Streptococcus pyogenes da faringite comum, mas não cobre a flora polimicrobiana (incluindo anaeróbios) de um abscesso.'},
+                    c: { text: 'Amoxicilina + Clavulanato.', correct: true, feedback: 'Correto. O clavulanato é um inibidor de beta-lactamase. A associação amplia o espectro da amoxicilina para cobrir bactérias produtoras dessa enzima, incluindo muitos anaeróbios e alguns gram-negativos, sendo a escolha ideal para uma infecção polimicrobiana.'},
+                    d: { text: 'Oxacilina.', correct: false, feedback: 'A Oxacilina é uma penicilina antiestafilocócica, específica para S. aureus sensível à meticilina (MSSA). Seu espectro é muito restrito e inadequado para uma flora polimicrobiana de boca.'}
+                }
+            },
+            {
+                question: 'Uma criança de 8 anos, sem comorbidades e sem uso prévio de antibióticos, é diagnosticada com otite média aguda, cuja principal etiologia bacteriana é o *Streptococcus pneumoniae*. Qual aminopenicilina seria uma escolha eficaz e de primeira linha para este caso?',
+                answers: {
+                    a: { text: 'Ampicilina.', correct: false, feedback: 'Embora tenha espectro semelhante, a ampicilina tem menor biodisponibilidade oral e causa mais efeitos colaterais gastrointestinais que a amoxicilina, sendo esta última a preferida para uso oral em infecções de vias aéreas.'},
+                    b: { text: 'Amoxicilina.', correct: true, feedback: 'Perfeito. A amoxicilina é a droga de primeira escolha para otite média aguda não complicada em crianças, devido à sua excelente atividade contra S. pneumoniae, boa absorção oral e posologia cômoda.'},
+                    c: { text: 'Oxacilina.', correct: false, feedback: 'A Oxacilina tem seu espectro focado em Staphylococcus aureus, não sendo a escolha adequada para o pneumococo, principal agente da otite média aguda.'},
+                    d: { text: 'Penicilina Cristalina.', correct: false, feedback: 'A Penicilina Cristalina é de uso endovenoso e reservada para infecções graves, como meningite. Não é uma opção para tratamento ambulatorial de otite média aguda.'}
+                }
+            },
+            // Bloco 3: Cefalosporinas
+            {
+                question: 'Um paciente com furunculose extensa na perna é tratado inicialmente com Cefalexina (VO). Após 5 dias, ele retorna com piora do quadro, evoluindo com febre alta, calafrios e hipotensão, caracterizando um quadro de sepse com foco cutâneo. A cultura da lesão ainda está pendente. Qual é a conduta mais adequada neste momento, segundo os protocolos de sepse e a progressão de espectro?',
+                answers: {
+                    a: { text: 'Manter Cefalexina e associar Amicacina para cobrir gram-negativos.', correct: false, feedback: 'A Cefalexina oral é inadequada para um paciente com sepse. A abordagem correta é trocar para um antibiótico endovenoso de amplo espectro, e não apenas adicionar cobertura para gram-negativos.'},
+                    b: { text: 'Trocar para Ceftriaxona (IM/EV), um antibiótico de 3ª geração com amplo espectro e boa penetração em tecidos moles, sendo a primeira indicação em muitos protocolos de sepse.', correct: true, feedback: 'Correto. Diante da sepse, é mandatório escalar o tratamento para um antibiótico endovenoso de amplo espectro. A Ceftriaxona cobre gram-positivos e gram-negativos, tem ótima penetração em tecidos moles e é uma escolha padrão para sepse comunitária.'},
+                    c: { text: 'Trocar para Cefepime (EV), pois a evolução para sepse indica a presença de bactéria multidroga resistente.', correct: false, feedback: 'O Cefepime (4ª geração) é um antibiótico de espectro muito amplo, geralmente reservado para infecções hospitalares ou quando há alta suspeita de bactérias multirresistentes (como Pseudomonas). Para uma sepse de foco comunitário, a Ceftriaxona é a escolha inicial mais apropriada.'},
+                    d: { text: 'Trocar para Oxacilina (EV), assumindo que a causa é *S. aureus* sem aguardar a cultura.', correct: false, feedback: 'Embora S. aureus seja uma causa comum de infecção de pele, iniciar Oxacilina isoladamente seria uma cobertura muito restrita para um quadro de sepse, onde outros agentes (incluindo gram-negativos) podem estar envolvidos. O ideal é começar com um espectro mais amplo e depois desescalonar se a cultura confirmar MSSA.'}
+                }
+            },
+            // Bloco 4: Quinolonas e Aminoglicosídeos
+            {
+                question: 'Um paciente de 65 anos, em tratamento para pneumonia comunitária com um determinado antibiótico, queixa-se de dor intensa no tendão de Aquiles. O médico suspende a medicação imediatamente devido ao risco de ruptura de ligamentos. A qual classe de antibióticos esse efeito adverso está associado?',
+                answers: {
+                    a: { text: 'Betalactâmicos.', correct: false, feedback: 'Os betalactâmicos são geralmente seguros em relação ao sistema musculoesquelético. Seus principais efeitos adversos são reações de hipersensibilidade (alergias).'},
+                    b: { text: 'Aminoglicosídeos.', correct: false, feedback: 'Os principais efeitos adversos dos aminoglicosídeos são a nefrotoxicidade (dano renal) e a ototoxicidade (dano auditivo), não a tendinopatia.'},
+                    c: { text: 'Quinolonas.', correct: true, feedback: 'Correto. As quinolonas (fluoroquinolonas) são classicamente associadas a efeitos adversos no sistema musculoesquelético, incluindo tendinite e ruptura de tendão, especialmente o de Aquiles. É um efeito adverso importante e que exige a suspensão imediata do fármaco.'},
+                    d: { text: 'Derivados do ácido fosfônico.', correct: false, feedback: 'A Fosfomicina é geralmente bem tolerada, com efeitos adversos principalmente gastrointestinais. Não está associada a risco de ruptura de ligamentos.'}
+                }
+            },
+             {
+                question: 'Um paciente idoso com endocardite por *Enterococcus* está em estado grave. A terapia padrão com beta-lactâmicos isoladamente pode não ser suficiente. Para obter um efeito sinérgico e bactericida mais rápido e eficaz, qual das seguintes classes de antibióticos é classicamente associada a um beta-lactâmico (como a ampicilina)?',
+                answers: {
+                    a: { text: 'Quinolonas.', correct: false, feedback: 'As quinolonas não são a classe primária para associação sinérgica com beta-lactâmicos no tratamento de endocardite por Enterococcus.' },
+                    b: { text: 'Cefalosporinas de 1ª geração.', correct: false, feedback: 'As cefalosporinas de 1ª geração não possuem boa atividade contra Enterococcus, e associá-las não traria o benefício sinérgico desejado.' },
+                    c: { text: 'Aminoglicosídeos.', correct: true, feedback: 'Correto. A associação de um beta-lactâmico (que danifica a parede celular) com um aminoglicosídeo (que atua no ribossomo) é o exemplo clássico de sinergismo. O beta-lactâmico facilita a entrada do aminoglicosídeo na bactéria, potencializando o efeito bactericida, sendo crucial no tratamento de infecções graves como a endocardite por Enterococcus.' },
+                    d: { text: 'Penicilinas resistentes à penicilinase.', correct: false, feedback: 'A associação de dois beta-lactâmicos geralmente não produz sinergismo. Além disso, a Oxacilina é antiestafilocócica e não tem ação contra Enterococcus.' }
+                }
+            },
+             {
+                question: 'Um recém-nascido em estado grave por sepse neonatal está recebendo terapia combinada de Ampicilina + Gentamicina. O mecanismo de ação da gentamicina que justifica sua inclusão no esquema terapêutico envolve:',
+                answers: {
+                    a: { text: 'A inibição da DNA girase, impedindo a duplicação do material genético bacteriano.', correct: false, feedback: 'Este é o mecanismo de ação das quinolonas. A gentamicina é um aminoglicosídeo.' },
+                    b: { text: 'A ligação irreversível à subunidade 30S do ribossomo, causando erros na leitura do RNAm e interrupção da síntese proteica.', correct: true, feedback: 'Perfeito. A gentamicina, como um aminoglicosídeo, atua na subunidade ribossômica 30S, impedindo a síntese de proteínas vitais e levando à produção de proteínas defeituosas, o que resulta na morte da bactéria. Em combinação com a ampicilina, seu efeito é potencializado.' },
+                    c: { text: 'O bloqueio da formação de pontes cruzadas de peptidoglicano na parede celular.', correct: false, feedback: 'Este é o mecanismo de ação dos beta-lactâmicos, como a ampicilina, que está sendo usada em conjunto, mas não o da gentamicina.' },
+                    d: { text: 'A desestabilização da membrana citoplasmática através da formação de poros.', correct: false, feedback: 'Este é o mecanismo de ação de outros antibióticos, como as polimixinas, e não dos aminoglicosídeos.' }
+                }
+            },
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const resetButton = document.getElementById('reset-btn');
+
+        function buildQuiz() {
+            quizContainer.innerHTML = '';
+            quizData.forEach((currentQuestion, questionNumber) => {
+                const questionNode = document.createElement('div');
+                questionNode.classList.add('bg-white', 'p-6', 'rounded-xl', 'shadow-lg', 'mb-6', 'question-card');
+
+                const answers = [];
+                for (const letter in currentQuestion.answers) {
+                    answers.push(
+                        `<label class="flex items-center p-4 rounded-lg border border-gray-200 hover:bg-blue-50 hover:border-blue-300 cursor-pointer transition-colors duration-200 has-[:checked]:bg-blue-100 has-[:checked]:border-blue-400">
+                            <input type="radio" name="question${questionNumber}" value="${letter}" class="mr-4 accent-blue-600">
+                            <span class="flex-1 text-gray-700">${letter.toUpperCase()}. ${currentQuestion.answers[letter].text}</span>
+                        </label>`
+                    );
+                }
+
+                questionNode.innerHTML = `
+                    <p class="text-lg font-semibold mb-5 text-gray-900">${questionNumber + 1}. ${currentQuestion.question}</p>
+                    <div class="space-y-3 alternatives">${answers.join('')}</div>
+                    <button class="mt-5 px-5 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-transform transform hover:scale-105 confirm-btn">
+                        Confirmar Resposta
+                    </button>
+                    <div class="mt-4 feedback hidden space-y-3"></div>
+                `;
+                quizContainer.appendChild(questionNode);
+            });
+
+            addEventListeners();
+        }
+
+        function addEventListeners() {
+            const confirmButtons = document.querySelectorAll('.confirm-btn');
+            confirmButtons.forEach((button, index) => {
+                button.addEventListener('click', () => showFeedback(index));
+            });
+        }
+        
+        function showFeedback(questionNumber) {
+            const questionCard = document.querySelectorAll('.question-card')[questionNumber];
+            const feedbackContainer = questionCard.querySelector('.feedback');
+            const radioButtons = questionCard.querySelectorAll(`input[name="question${questionNumber}"]`);
+            const selectedOption = questionCard.querySelector(`input[name="question${questionNumber}"]:checked`);
+            
+            if (!selectedOption) {
+                alert('Por favor, selecione uma alternativa.');
+                return;
+            }
+
+            feedbackContainer.innerHTML = '';
+            feedbackContainer.classList.remove('hidden');
+            
+            const currentQuestion = quizData[questionNumber];
+            
+            for (const letter in currentQuestion.answers) {
+                const answerData = currentQuestion.answers[letter];
+                const feedbackItem = document.createElement('div');
+                feedbackItem.classList.add('p-4', 'rounded-md');
+
+                const title = document.createElement('h4');
+                title.classList.add('font-bold', 'mb-1');
+
+                const text = document.createElement('p');
+                text.textContent = answerData.feedback;
+
+                if (answerData.correct) {
+                    feedbackItem.classList.add('feedback-correct');
+                    title.textContent = `Alternativa ${letter.toUpperCase()}: Correta`;
+                    title.classList.add('text-green-700');
+                } else {
+                    feedbackItem.classList.add('feedback-incorrect');
+                    title.textContent = `Alternativa ${letter.toUpperCase()}: Incorreta`;
+                    title.classList.add('text-red-700');
+                }
+
+                feedbackItem.appendChild(title);
+                feedbackItem.appendChild(text);
+                feedbackContainer.appendChild(feedbackItem);
+            }
+            
+            // Disable inputs and button after answering
+            radioButtons.forEach(radio => radio.disabled = true);
+            questionCard.querySelector('.confirm-btn').disabled = true;
+            questionCard.querySelector('.confirm-btn').classList.add('bg-gray-400', 'cursor-not-allowed', 'hover:bg-gray-400');
+        }
+
+        resetButton.addEventListener('click', buildQuiz);
+        
+        // Initial build
+        buildQuiz();
+    </script>
+</body>
+</html>
